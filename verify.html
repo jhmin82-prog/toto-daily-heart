@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>verify</title></head>
+<body>
+<p id="s">registering…</p>
+<script>
+navigator.serviceWorker.register('./verify-sw.js', { scope: './' }).then(function (reg) {
+  return navigator.serviceWorker.ready.then(function () { return reg; });
+}).then(function (reg) {
+  document.getElementById('s').textContent = 'registered: ' + reg.scope + ' / controlled=' + !!navigator.serviceWorker.controller;
+}).catch(function (e) {
+  document.getElementById('s').textContent = 'error: ' + e;
+});
+</script>
+</body>
+</html>

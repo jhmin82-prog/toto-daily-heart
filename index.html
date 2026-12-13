@@ -173,8 +173,16 @@
     box-shadow:inset 0 0 0 3px #FFC53D, 0 6px 16px rgba(255,180,60,.28);
   }
   .cal-cell.is-today .day-num{color:#B26A00;}
-  .heart-slot{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;}
+  .heart-slot{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;}
   .heart-slot svg{width:100%;height:100%;display:block;}
+  .cal-cell.is-complete .heart-svg{opacity:.45;}
+  .heart-slot svg.stamp-mark{
+    position:absolute;left:50%;top:50%;
+    width:70%;height:auto;
+    transform:translate(-50%,-50%) rotate(-7deg);
+    color:#17130F;opacity:.70;mix-blend-mode:multiply;
+    pointer-events:none;overflow:visible;
+  }
 
   .heart-svg{display:block;overflow:visible;}
   .ring-fg{transition:stroke-dashoffset .55s cubic-bezier(.22,.68,.35,1);}
@@ -516,7 +524,7 @@
         <div class="legend-item"><span class="legend-heart" data-legend="eng"></span>영어 <em>바깥 하트</em></div>
         <div class="legend-item"><span class="legend-heart" data-legend="math"></span>수학 <em>가운데 하트</em></div>
         <div class="legend-item"><span class="legend-heart" data-legend="kor"></span>국어 <em>안쪽 하트</em></div>
-        <div class="legend-tip" id="legendTip">10개 모두 채우면 ⭐ 완성!</div>
+        <div class="legend-tip" id="legendTip">10개 모두 채우면 엑설런트 도장!</div>
       </div>
     </section>
 
@@ -601,6 +609,15 @@
 
 <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 <div class="banner-layer" id="bannerLayer" aria-hidden="true"></div>
+
+<!--EXCELLENT-STAMP-SYMBOL-START-->
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="excellentStamp" viewBox="0 0 200 84" preserveAspectRatio="xMidYMid meet"><g fill="currentColor"><path d="M5.42,2.63 L26.49,2.67 L47.64,2.30 L68.19,2.84 L89.34,2.41 L110.84,2.58 L131.70,2.58 L152.54,2.36 L173.52,2.86 L197.42,5.77 L197.52,17.43 L197.58,29.93 L197.26,41.67 L197.66,54.11 L197.55,66.53 L194.55,81.69 L173.35,81.61 L152.41,81.70 L131.73,81.12 L110.23,81.20 L89.84,81.36 L68.62,81.26 L47.56,81.32 L26.47,81.46 L2.66,78.68 L2.73,66.57 L2.85,54.48 L2.72,41.76 L2.85,30.19 L2.88,17.78 Z" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round"/><rect x="5.40" y="5.40" width="189.20" height="73.20" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><g transform="translate(11.34 74.10) scale(0.01505 0.04484)"><path d="M550 -1421V0H77V-74Q104 -85 129.5 -90.5Q155 -96 175 -106Q220 -128 220 -190V-1229Q220 -1292 175 -1314Q155 -1324 129.5 -1329.5Q104 -1335 77 -1346V-1421ZM639 -100Q689 -96 766.0 -96.0Q843 -96 904.5 -120.0Q966 -144 1004.5 -181.5Q1043 -219 1065.0 -265.0Q1087 -311 1103.0 -355.5Q1119 -400 1135.5 -437.5Q1152 -475 1181 -496H1249V0H639ZM639 -1322V-1421H865Q1090 -1421 1192 -1436V-952H1122Q1097 -976 1080.0 -1013.0Q1063 -1050 1045.5 -1091.5Q1028 -1133 1006.0 -1174.5Q984 -1216 949.0 -1249.5Q914 -1283 861.5 -1304.0Q809 -1325 739.0 -1325.0Q669 -1325 639 -1322ZM639 -846H972V-590H639Z M1913 -492 1755 -252Q1709 -183 1709.0 -156.5Q1709 -130 1723.0 -118.0Q1737 -106 1758.5 -99.0Q1780 -92 1805.0 -86.5Q1830 -81 1852 -70V0H1353V-70Q1374 -80 1399.5 -86.5Q1425 -93 1452 -104Q1515 -130 1558 -193L1841 -610ZM2134 -991 2273 -1196Q2305 -1242 2305.0 -1267.5Q2305 -1293 2292.5 -1304.0Q2280 -1315 2262.0 -1322.0Q2244 -1329 2222.5 -1334.5Q2201 -1340 2183 -1350V-1421H2649V-1348Q2625 -1339 2598.0 -1333.5Q2571 -1328 2544 -1318Q2478 -1294 2441 -1239L2200 -882ZM2529 -199Q2575 -121 2666 -91Q2687 -84 2704 -74V0H2050V-72Q2072 -83 2095.5 -88.5Q2119 -94 2138 -100Q2183 -115 2183 -150Q2183 -186 2132 -270L1608 -1139Q1520 -1285 1496.0 -1301.0Q1472 -1317 1454.0 -1323.5Q1436 -1330 1417.5 -1334.0Q1399 -1338 1383 -1346V-1421H2027V-1350Q2003 -1340 1979.0 -1335.0Q1955 -1330 1936 -1324Q1894 -1311 1894 -1280Q1894 -1264 1937 -1192Z M3450 -108Q3575 -110 3652 -188Q3751 -286 3766 -512L3881 -473Q3853 -139 3642 -26Q3563 16 3450 20ZM3116 -723Q3116 -162 3361 -108V20Q3083 8 2912 -197Q2745 -399 2745 -709Q2745 -1030 2920 -1241Q3003 -1340 3116.0 -1396.0Q3229 -1452 3361 -1452V-1324Q3164 -1293 3128 -958Q3116 -852 3116 -723ZM3450 -1452Q3532 -1440 3588.5 -1413.0Q3645 -1386 3665.5 -1375.0Q3686 -1364 3700.0 -1364.0Q3714 -1364 3724.5 -1380.0Q3735 -1396 3747 -1421H3842V-905H3766Q3741 -940 3708.0 -1021.5Q3675 -1103 3653.5 -1148.0Q3632 -1193 3604 -1230Q3539 -1313 3450 -1324Z M4520 -1421V0H4047V-74Q4074 -85 4099.5 -90.5Q4125 -96 4145 -106Q4190 -128 4190 -190V-1229Q4190 -1292 4145 -1314Q4125 -1324 4099.5 -1329.5Q4074 -1335 4047 -1346V-1421ZM4609 -100Q4659 -96 4736.0 -96.0Q4813 -96 4874.5 -120.0Q4936 -144 4974.5 -181.5Q5013 -219 5035.0 -265.0Q5057 -311 5073.0 -355.5Q5089 -400 5105.5 -437.5Q5122 -475 5151 -496H5219V0H4609ZM4609 -1322V-1421H4835Q5060 -1421 5162 -1436V-952H5092Q5067 -976 5050.0 -1013.0Q5033 -1050 5015.5 -1091.5Q4998 -1133 4976.0 -1174.5Q4954 -1216 4919.0 -1249.5Q4884 -1283 4831.5 -1304.0Q4779 -1325 4709.0 -1325.0Q4639 -1325 4609 -1322ZM4609 -846H4942V-590H4609Z M5962 -97Q5968 -96 5975.0 -96.0Q5982 -96 5989 -96Q6215 -96 6294 -266Q6315 -312 6330.5 -356.5Q6346 -401 6361.5 -439.0Q6377 -477 6403 -498H6471V0H5962ZM5872 0H5397V-74Q5424 -85 5449.5 -90.5Q5475 -96 5495 -106Q5540 -128 5540 -190V-1229Q5540 -1292 5495 -1314Q5475 -1324 5449.5 -1329.5Q5424 -1335 5397 -1346V-1421H6022V-1346Q5992 -1335 5965.0 -1329.5Q5938 -1324 5918 -1314Q5872 -1292 5872 -1229Z M7135 -97Q7141 -96 7148.0 -96.0Q7155 -96 7162 -96Q7388 -96 7467 -266Q7488 -312 7503.5 -356.5Q7519 -401 7534.5 -439.0Q7550 -477 7576 -498H7644V0H7135ZM7045 0H6570V-74Q6597 -85 6622.5 -90.5Q6648 -96 6668 -106Q6713 -128 6713 -190V-1229Q6713 -1292 6668 -1314Q6648 -1324 6622.5 -1329.5Q6597 -1335 6570 -1346V-1421H7195V-1346Q7165 -1335 7138.0 -1329.5Q7111 -1324 7091 -1314Q7045 -1292 7045 -1229Z M8210 -1421V0H7737V-74Q7764 -85 7789.5 -90.5Q7815 -96 7835 -106Q7880 -128 7880 -190V-1229Q7880 -1292 7835 -1314Q7815 -1324 7789.5 -1329.5Q7764 -1335 7737 -1346V-1421ZM8299 -100Q8349 -96 8426.0 -96.0Q8503 -96 8564.5 -120.0Q8626 -144 8664.5 -181.5Q8703 -219 8725.0 -265.0Q8747 -311 8763.0 -355.5Q8779 -400 8795.5 -437.5Q8812 -475 8841 -496H8909V0H8299ZM8299 -1322V-1421H8525Q8750 -1421 8852 -1436V-952H8782Q8757 -976 8740.0 -1013.0Q8723 -1050 8705.5 -1091.5Q8688 -1133 8666.0 -1174.5Q8644 -1216 8609.0 -1249.5Q8574 -1283 8521.5 -1304.0Q8469 -1325 8399.0 -1325.0Q8329 -1325 8299 -1322ZM8299 -846H8632V-590H8299Z M10147 -668V-1229Q10147 -1291 10098 -1314Q10076 -1325 10048.0 -1331.5Q10020 -1338 9991 -1350V-1421H10435V-1350Q10407 -1338 10379.5 -1331.5Q10352 -1325 10330 -1314Q10281 -1291 10281 -1229V-470ZM9349 -966V-215Q9349 -122 9459 -92Q9488 -84 9514 -72V0H9057V-72Q9082 -84 9109.5 -92.0Q9137 -100 9160 -114Q9215 -145 9215 -215V-1165ZM9258 -1260Q9210 -1269 9173 -1276Q9089 -1290 9066 -1296V-1421H9531L10281 -311V0H10108Z M10483 -1436Q10612 -1421 10626 -1421H10839V-1320Q10684 -1305 10639 -1164Q10627 -1124 10615 -1086Q10584 -986 10545 -954H10483ZM11261 -248Q11261 -136 11311 -110Q11334 -99 11363.5 -95.0Q11393 -91 11425 -74V0H10761V-74Q10793 -85 10823.0 -92.5Q10853 -100 10877 -112Q10928 -140 10928 -203V-1421H11261ZM11563 -1421Q11577 -1421 11706 -1436V-954H11644Q11605 -986 11583.5 -1055.0Q11562 -1124 11549.0 -1163.5Q11536 -1203 11513 -1236Q11462 -1309 11350 -1320V-1421Z"/></g></g></symbol>
+</defs>
+</svg>
+
+<!--EXCELLENT-STAMP-SYMBOL-END-->
 
 <script>
 (function () {
@@ -1083,18 +1100,34 @@
       svg.appendChild(fg);
     }
 
-    var star = document.createElementNS(NS, 'path');
-    star.setAttribute('d', starPath(50, 50, 7.2));
-    star.setAttribute('fill', '#FFC53D');
-    star.setAttribute('stroke', '#FFFFFF');
-    star.setAttribute('stroke-width', '1.8');
-    star.setAttribute('stroke-linejoin', 'round');
-    star.setAttribute('class', 'heart-star');
-    star.style.display = 'none';
-    svg.appendChild(star);
-
     svg.__rings = fgs;
-    svg.__star = star;
+    svg.__star = null;
+    if (opts.star !== false) {
+      var star = document.createElementNS(NS, 'path');
+      star.setAttribute('d', starPath(50, 50, 7.2));
+      star.setAttribute('fill', '#FFC53D');
+      star.setAttribute('stroke', '#FFFFFF');
+      star.setAttribute('stroke-width', '1.8');
+      star.setAttribute('stroke-linejoin', 'round');
+      star.setAttribute('class', 'heart-star');
+      star.style.display = 'none';
+      svg.appendChild(star);
+      svg.__star = star;
+    }
+    return svg;
+  }
+
+  function makeStampMark() {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'stamp-mark');
+    svg.setAttribute('viewBox', '0 0 200 84');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#excellentStamp');
+    use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#excellentStamp');
+    svg.appendChild(use);
     return svg;
   }
 
@@ -1349,9 +1382,10 @@
 
       var slot = document.createElement('span');
       slot.className = 'heart-slot';
-      var svg = makeHeartSvg(counts, null);
+      var svg = makeHeartSvg(counts, { star: false });
       applyProgress(svg, counts, false);
       slot.appendChild(svg);
+      if (full) { slot.appendChild(makeStampMark()); }
       btn.appendChild(slot);
 
       var label = (m + 1) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일';
@@ -1359,6 +1393,7 @@
         var sp2 = SUBJECTS[s2];
         label += ', ' + sp2.name + ' ' + counts[sp2.id].done + '/' + counts[sp2.id].total;
       }
+      if (full) { label += ', 엑설런트 완성'; }
       btn.setAttribute('aria-label', label);
 
       frag.appendChild(btn);
@@ -1812,7 +1847,7 @@
   buildChips();
   buildSections();
   elBigTotal.textContent = '/' + TOTAL_ITEMS;
-  elLegendTip.textContent = TOTAL_ITEMS + '개 모두 채우면 ⭐ 완성!';
+  elLegendTip.textContent = TOTAL_ITEMS + '개 모두 채우면 엑설런트 도장!';
   elStatTodayCount.textContent = '0/' + TOTAL_ITEMS;
   elTrainCount.textContent = '0 / ' + TOTAL_ITEMS;
   goToDate(todayDate());
